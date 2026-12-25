@@ -36,7 +36,14 @@ LEVELS.forEach((L, n) => {
     }
     if (!w.enemies().length) wins++; time += w.time;
   }
-  if (!shots) fail(`${tag}: enemies never fire`);
+  // Enemies must open fire on a player parked somewhere in the yard (the bot can win before they shoot).
+  let fired = false;
+  for (let k = 0; k < 25 && !fired; k++) {
+    const w = new World(L), open = [...w.flow.keys()].filter(c => w.flow[c] >= 0), c = open[Math.floor(Math.random() * open.length)];
+    w.player.x = (c % w.cols + .5) * T; w.player.y = (Math.floor(c / w.cols) + .5) * T; w.updateFlow();
+    while (w.time < 12 && !w.player.dead && !fired) { w.step(1 / 60); fired = w.events.some(e => e.type === 'fire' && e.foe); w.events.length = 0; }
+  }
+  if (!fired) fail(`${tag}: enemies never fire`);
   console.log(tag.padEnd(22), `foes ${w0.enemyTotal}  bot wins ${wins}/${RUNS}  avg ${(time / RUNS).toFixed(0)}s  enemy shots/run ${(shots / RUNS).toFixed(1)}`);
 });
 Object.assign(global, { World, T });
