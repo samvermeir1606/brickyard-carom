@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brickyard Carom</title>
+<meta name="claude:search" content="Brickyard Carom is a 3D tank arcade game set in a sunny yard of clay blocks and sunken pools. Drive a teal tank, bank shells off walls, fire across water and lay charges to clear 20 levels of rival tanks, earn medals, survive endless waves or build your own yards. Plays with mouse and keyboard or with touch. A ricochet tank battle, tanks game, bouncing-bullet shooter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6b2f22">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="bar" hidden>
+  <div id="where"></div>
+  <div class="count" id="foes" aria-label="Enemies left"></div>
+  <div class="count" id="lives" aria-label="Tanks left"></div>
+  <button id="mute" type="button">Mute</button>
+  <button id="pause" type="button">Pause</button>
+</header>
+<main id="stage">
+  <canvas id="game" aria-label="Game arena"></canvas>
+  <div id="knob" hidden><i></i></div>
+  <div id="aimknob" hidden><i></i></div>
+  <button id="charge" type="button" hidden>Charge</button>
+  <div id="banner" hidden aria-live="polite"><h2></h2><p></p></div>
+</main>
+<section id="panel"></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/endless.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
